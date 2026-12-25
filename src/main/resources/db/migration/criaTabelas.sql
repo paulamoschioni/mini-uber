@@ -7,14 +7,14 @@ CREATE TABLE usuario (
 );
 
 CREATE TABLE motorista (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id BIGINT PRIMARY KEY REFERENCES usuario(id),
 	placa_carro VARCHAR(20) NOT NULL UNIQUE
 );
 
 CREATE TABLE corrida (
 	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	id_motorista BIGINT REFERENCES motorista(id),
-	id_passageiro BIGINT REFERENCES usuario(id),
+	id_passageiro BIGINT NOT NULL REFERENCES usuario(id),
 	partida VARCHAR(100) NOT NULL,
 	partida_lat DOUBLE PRECISION NOT NULL,
     partida_lng DOUBLE PRECISION NOT NULL,
@@ -28,6 +28,6 @@ CREATE TABLE corrida (
 	nota_passageiro INT CHECK (nota_passageiro BETWEEN 1 AND 5),
 	nota_motorista INT CHECK (nota_motorista BETWEEN 1 AND 5),
 	status VARCHAR(30) NOT NULL DEFAULT 'PEDIDA'
-		CHECK (status IN ('PEDIDA', 'ACEITA', 'EM_ANDAMETO', 'CONCLUIDA', 'CANCELADA')),
+		CHECK (status IN ('PEDIDA', 'ACEITA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA')),
 	pedida_em TIMESTAMPTZ NOT NULL DEFAULT now()
 );
