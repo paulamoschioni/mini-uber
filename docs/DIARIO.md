@@ -19,10 +19,20 @@ O modelo traz só a estrutura. A parte do Mini Uber, como achar o motorista mais
 - @Id: esse atributo é a chave primaria
 - @GeneratedValue(... IDENTITY): quem gera o numero automatico é o banco
 
-### Próximos passos
-- [ ]
 
 ### Notas soltas
 Gerei a estrutura inicial do projeto no start.spring.io, com o Spring Boot dentro. O MiniUberApplication liga o servidor, que fica escutando na porta 8080. Quando o navegador pede /oi, o OiController recebe o pedido e responde "oi". Mais para frente, outros controllers vão receber pedidos de cadastro, login e corrida.
+
+```
+objeto ana ──► UsuarioRepository ──► linha na tabela usuario
+```
+
+| Arquivo | Trabalho |
+|---|---|
+| `Usuario` | Diz o que uma pessoa **tem** |
+| `UsuarioRepository` | **Guarda e busca** no banco |
+| `UsuarioController` (o próximo) | **Recebe o pedido** do navegador |
+
+
 
 ---
