@@ -18,6 +18,8 @@ O modelo traz só a estrutura. A parte do Mini Uber, como achar o motorista mais
 - @Entity: essa classe representa uma tabela do banco
 - @Id: esse atributo é a chave primaria
 - @GeneratedValue(... IDENTITY): quem gera o numero automatico é o banco
+- BCrypt: criptografia para evitar vazamento de senhas. Transforma senha em un código
+-
 
 
 ### Notas soltas

@@ -12,12 +12,12 @@ public class Usuario {
     private Long id;
     private String nome;
     private String email;
-    private String senha_hash;
+    private String senhaHash;
     private String bio;
 
     public Usuario(){
         id = null;
-        nome = email = senha_hash = bio = null;
+        nome = email = senhaHash = bio = null;
     }
 
     public Long getId(){
@@ -29,8 +29,8 @@ public class Usuario {
     public String getEmail(){
         return email;
     }
-    public String getSenha_hash(){
-        return senha_hash;
+    public String getSenhaHash(){
+        return senhaHash;
     }
     public String getBio(){
         return bio;
@@ -43,8 +43,8 @@ public class Usuario {
     public void setEmail(String e){
         email = e;
     }
-    public void setSenha_hash(String s){
-        senha_hash = s;
+    public void setSenhaHash(String s){
+        senhaHash = s;
     }
     public void setBio(String b){
         bio = b;
