@@ -1,5 +1,7 @@
 package com.paulamoschioni.miniuber;
 
+import jakarta.servlet.http.HttpSession;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -15,9 +17,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/usuarios")
-    public String cadastrar(@RequestParam("nome") String n,
-                            @RequestParam("email") String e,
-                            @RequestParam("senha") String s){
+    public String cadastrar(@RequestParam("nome") String n, @RequestParam("email") String e, @RequestParam("senha") String s){
         Usuario u = new Usuario();
         u.setNome(n);
         u.setEmail(e);
@@ -27,12 +27,23 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public String entrar(@RequestParam("email") String e,
-                         @RequestParam("senha") String s){
+    public String entrar(@RequestParam("email") String e, @RequestParam("senha") String s, HttpSession sessao){
         Usuario u = repository.findByEmail(e);
         if(u != null && bcrypt.matches(s, u.getSenhaHash())){
-           return "Bem-vinda, " + u.getNome() + "!";
+            sessao.setAttribute("idUsuario", u.getId());
+            return "Bem-vinda, " + u.getNome() + "!";
         }
         return "E-mail ou senha incorretos";
+    }
+
+    @GetMapping("/eu")                                                // novo daqui para baixo
+    public String quemSouEu(HttpSession sessao){
+        Long id = (Long) sessao.getAttribute("idUsuario");
+
+        if(id == null){
+            return "Você ainda não entrou";
+        }
+        Usuario u = repository.findById(id).get();
+        return "Você é " + u.getNome();
     }
 }
