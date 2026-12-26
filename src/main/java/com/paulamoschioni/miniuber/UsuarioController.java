@@ -25,4 +25,14 @@ public class UsuarioController {
         repository.save(u);
         return "Cadastro feito. Seu id: " + u.getId();
     }
+
+    @PostMapping("/login")
+    public String entrar(@RequestParam("email") String e,
+                         @RequestParam("senha") String s){
+        Usuario u = repository.findByEmail(e);
+        if(u != null && bcrypt.matches(s, u.getSenhaHash())){
+           return "Bem-vinda, " + u.getNome() + "!";
+        }
+        return "E-mail ou senha incorretos";
+    }
 }
