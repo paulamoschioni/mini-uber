@@ -16,12 +16,12 @@ public class MotoristaController {
     }
 
     @PostMapping("/motoristas")
-    public String virarMotorista(@RequestParam("placa") String p,
+    public RedirectView virarMotorista(@RequestParam("placa") String p,
                                  HttpSession sessao){
         Long id = (Long) sessao.getAttribute("idUsuario");
 
         if(id == null){
-            return "Você ainda não entrou";
+            return new RedirectView("/login.html");
         }
 
         Motorista m = new Motorista();
@@ -29,7 +29,7 @@ public class MotoristaController {
         m.setPlacaCarro(p);
         repository.save(m);
 
-        return "Agora você é motorista! Placa: " + m.getPlacaCarro();
+        return new RedirectView("/inicio");
     }
 
     @GetMapping("/inicio")

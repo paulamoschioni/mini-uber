@@ -13,4 +13,10 @@
     </form>
     <p>Não tem conta? <a href="cadastro.html">Criar conta</a></p>
 </body>
+<p id="erro" hidden>E-mail ou senha incorretos</p>
+<script>
+    if(location.search === "?erro"){
+        document.getElementById("erro").hidden = false;
+    }
+</script>
 </html>
