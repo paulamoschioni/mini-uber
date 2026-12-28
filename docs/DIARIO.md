@@ -35,6 +35,11 @@ objeto ana ──► UsuarioRepository ──► linha na tabela usuario
 | `UsuarioRepository` | **Guarda e busca** no banco |
 | `UsuarioController` (o próximo) | **Recebe o pedido** do navegador |
 
-
-
 ---
+
+dia 27/12: 
+Hoje vou hospedar o site. E para isso alterações serão feitas. Tomei a decisão de Render para o Java e Neon para PostgreSQL, justamente pelo custo gratuito após diversas pesquisas de outras opções.
+Ajustes: 
+1- Como na hospedagem o bancoo fica em outro endereço, é preciso trocar a url, o username e acrescentar a porta (application.properties)
+2-criei o Dockerfile, uma forma de "ensinar" o outro computador que acessar o site a rodar meu projeto.
+3-
