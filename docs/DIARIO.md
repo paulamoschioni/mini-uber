@@ -42,4 +42,5 @@ Hoje vou hospedar o site. E para isso alterações serão feitas. Tomei a decis�
 Ajustes: 
 1- Como na hospedagem o bancoo fica em outro endereço, é preciso trocar a url, o username e acrescentar a porta (application.properties)
 2-criei o Dockerfile, uma forma de "ensinar" o outro computador que acessar o site a rodar meu projeto.
-3-
+3- apenas criar no neon o db
+4- ligar o render ao github, que pega o codigo do github segue o dockerfile e liga o servidor
