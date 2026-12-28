@@ -6,6 +6,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.view.RedirectView;
 
 @RestController
 public class UsuarioController {
@@ -27,13 +28,13 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public String entrar(@RequestParam("email") String e, @RequestParam("senha") String s, HttpSession sessao){
+    public RedirectView entrar(@RequestParam("email") String e, @RequestParam("senha") String s, HttpSession sessao){
         Usuario u = repository.findByEmail(e);
         if(u != null && bcrypt.matches(s, u.getSenhaHash())){
-            sessao.setAttribute("idUsuario", u.getId());
-            return "Bem-vinda, " + u.getNome() + "!";
-        }
-        return "E-mail ou senha incorretos";
+        sessao.setAttribute("idUsuario", u.getId());
+        return new RedirectView("/inicio");
+    }
+    return new RedirectView("/login.html?erro");
     }
 
     @GetMapping("/eu")                                                // novo daqui para baixo
