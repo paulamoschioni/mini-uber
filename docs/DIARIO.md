@@ -44,3 +44,26 @@ Ajustes:
 2-criei o Dockerfile, uma forma de "ensinar" o outro computador que acessar o site a rodar meu projeto.
 3- apenas criar no neon o db
 4- ligar o render ao github, que pega o codigo do github segue o dockerfile e liga o servidor
+
+dia 28/12: 
+O arquivo ci.yml faz uma serie de testes para verificar se o projeto roda os testes.
+
+### Uma decisão:
+O id vem da sessão(HttpSession: guarda infos do servidor) e não do formulário, pois a pessoa, com um formulário pode alterar o id.  
+
+
+
+## 28/12/2026· Etapa 2: Login e banco de dados
+
+## Decisão: a área do simulador
+![Área do simulador](![quadrados de carros](image.png))
+
+Escolhi um quadrado de cerca de 20 km por 20 km em volta do centro de BH.
+
+**Por quê:** com 100 carros em 400 km², dá em média 1 carro a cada 4 km².
+Se a área fosse muito maior, os carros ficariam longe demais dos passageiros.
+Além disso, o quadrado se divide em 20 x 20 quadradinhos de 1 km, que vou
+usar na etapa 3 para achar o motorista mais perto.
+
+### Notas soltas
+-O simulador faz o papel dos celulares, e celular não roda dentro do servidor.
