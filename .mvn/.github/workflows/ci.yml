@@ -32,3 +32,4 @@ jobs:
       - run: mvn --batch-mode verify
         env:
           DB_SENHA: teste
+          SPRING_JPA_HIBERNATE_DDL_AUTO: create
