@@ -1,4 +1,4 @@
-public class Carro {
+class Carro{
     private int id;
     private double latitude;
     private double longitude;
@@ -10,7 +10,7 @@ public class Carro {
     }
 
     private double sortear(double min, double max){
-        return Math.random();
+        return min + Math.random() * (max - min);
     }
 
     public String toString(){
@@ -18,7 +18,7 @@ public class Carro {
     }
 }
 
-public class Simulador {
+public class Simulador{
     public static void main(String[] args){
         Carro[] carros = new Carro[100];
 
