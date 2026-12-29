@@ -72,6 +72,23 @@ O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, lon
 ### Notas soltas
 -O simulador faz o papel dos celulares, e celular não roda dentro do servidor.
 
+| Arquivo | O que faz | Sem ele |
+|---|---|---|
+| `Simulador.java` | Finge ser 100 celulares: move os carros e envia as posições | Você precisaria de motoristas reais |
+| `PosicaoController.java` | Recebe as posições e responde onde alguém está | O servidor não ouve o simulador |
+| `PosicaoRepository.java` | Diz **o que** dá para fazer: salvar e buscar | O controller dependeria direto do Redis |
+| `PosicaoRedis.java` | Diz **como** fazer, usando o Redis | As posições não são guardadas |
+| `pom.xml` (mudou) | Lista as bibliotecas, agora com a do Redis | O Java não sabe falar com o Redis |
+
+**Os três nomes que se repetem**
+
+| Final do nome | Papel |
+|---|---|---|
+| `Controller` | Recebe o pedido e responde | 
+| `Repository` | Guarda e busca |
+| Sem final, como `Usuario` | É a coisa em si |
+
+
 
 ### Conceitos técnicos novos:
 (JAVA):
