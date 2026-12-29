@@ -65,5 +65,19 @@ Se a área fosse muito maior, os carros ficariam longe demais dos passageiros.
 Além disso, o quadrado se divide em 20 x 20 quadradinhos de 1 km, que vou
 usar na etapa 3 para achar o motorista mais perto.
 
+## Problema: carros no meio do mar
+
+O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, longe de BH. Eu usei só o `Math.random()` e esqueci do `min` e do `max'. Arrumei com `min + Math.random() * (max - min)`.
+
+
 ### Notas soltas
 -O simulador faz o papel dos celulares, e celular não roda dentro do servidor.
+
+
+### Conceitos técnicos novos:
+(JAVA):
+- HttpClient: faz o papel do navegador
+- uri: para onde enviar
+- POST(noBody()): usa POST, sem corpo, porque os dados já estão no endereço
+- discarding(): ignora o conteúdo da resposta
+git 
