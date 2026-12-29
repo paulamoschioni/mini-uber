@@ -57,16 +57,15 @@ O id vem da sessão(HttpSession: guarda infos do servidor) e não do formulário
 
 ## Decisão: a área do simulador
 ![Área do simulador](![quadrados de carros](image.png))
-
 Escolhi um quadrado de cerca de 20 km por 20 km em volta do centro de BH.
 
-**Por quê:** com 100 carros em 400 km², dá em média 1 carro a cada 4 km².
-Se a área fosse muito maior, os carros ficariam longe demais dos passageiros.
-Além disso, o quadrado se divide em 20 x 20 quadradinhos de 1 km, que vou
-usar na etapa 3 para achar o motorista mais perto.
+## Decisão: Redis para as posições
+A posição dos carros muda todo segundo e só a última importa, então não faz sentido guardar tudo no PostgreSQL. No Redis fica na memória, é mais
+rápido, e a posição velha some sozinha depois de 10 segundos.
+Usei o Memurai porque o Redis não roda direto no Windows e o Docker ia pesar no meu notebook.
+As contas e corridas continuam no PostgreSQL, porque essas não posso perder.
 
 ## Problema: carros no meio do mar
-
 O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, longe de BH. Eu usei só o `Math.random()` e esqueci do `min` e do `max'. Arrumei com `min + Math.random() * (max - min)`.
 
 
@@ -80,4 +79,5 @@ O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, lon
 - uri: para onde enviar
 - POST(noBody()): usa POST, sem corpo, porque os dados já estão no endereço
 - discarding(): ignora o conteúdo da resposta
-git 
+
+
