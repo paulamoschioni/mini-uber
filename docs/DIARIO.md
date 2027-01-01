@@ -65,6 +65,11 @@ rápido, e a posição velha some sozinha depois de 10 segundos.
 Usei o Memurai porque o Redis não roda direto no Windows e o Docker ia pesar no meu notebook.
 As contas e corridas continuam no PostgreSQL, porque essas não posso perder.
 
+## Decisão: senha entre o simulador e o servidor
+Percebi que qualquer pessoa podia mandar uma posição falsa para o
+servidor e mudar um motorista de lugar. Agora o simulador manda uma senha
+junto e o servidor só aceita se for igual à dele. Se não for, dá erro 403.
+
 ## Problema: carros no meio do mar
 O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, longe de BH. Eu usei só o `Math.random()` e esqueci do `min` e do `max'. Arrumei com `min + Math.random() * (max - min)`.
 
@@ -104,3 +109,13 @@ O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, lon
 - b.build: o pedido esta pronto
 - cliente.send(): sai do simulador 
 
+
+
+## 01/01/2027· Etapa 3: Decidir o motorista
+
+## Funcionamento:
+1- calcula a distancia entre dois pontos
+2- compara os carros
+3- transforma latitude e logitude em linha e coluna
+4- guarda os carros de cada quadradinho numa tabela hash
+5- busca nos 9 quadradihos e amplia se precisar
