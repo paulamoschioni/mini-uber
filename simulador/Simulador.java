@@ -56,12 +56,13 @@ public class Simulador{
     private static HttpClient cliente = HttpClient.newHttpClient();
 
     private static void enviar(Carro c) throws Exception{
-        HttpRequest pedido = HttpRequest.newBuilder()
-            .uri(URI.create("http://localhost:8080/posicoes?" + c.getDados()))
-            .POST(HttpRequest.BodyPublishers.noBody())
-            .build();
-        cliente.send(pedido, HttpResponse.BodyHandlers.discarding());   
-    }
+    HttpRequest.Builder b = HttpRequest.newBuilder();
+        b.uri(URI.create("http://localhost:8080/posicoes?" + c.getDados()))
+        b.header("X-Chave", System.getenv("SIMULADOR_CHAVE"))  
+        b.POST(HttpRequest.BodyPublishers.noBody());
+        HttpRequest pedido = b.build();
+    cliente.send(pedido, HttpResponse.BodyHandlers.discarding());
+}
 
     public static void main(String[] args) throws Exception{
         Carro[] carros = new Carro[100];
