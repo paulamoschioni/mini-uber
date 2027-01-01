@@ -21,10 +21,7 @@ public class PosicaoController {
     }
 
     @PostMapping("/posicoes")
-    public void receber(@RequestHeader(value = "X-Chave", required = false) String recebida,
-                        @RequestParam("id") Long id,
-                        @RequestParam("lat") double lat,
-                        @RequestParam("lon") double lon){
+    public void receber(@RequestHeader(value = "X-Chave", required = false) String recebida, @RequestParam("id") Long id, @RequestParam("lat") double lat, @RequestParam("lon") double lon){
         if(chave.isEmpty() || !chave.equals(recebida)){
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
