@@ -93,8 +93,14 @@ O simulador rodou sem erro, mas os carros ficaram com posição entre 0 e 1, lon
 ### Conceitos técnicos novos:
 (JAVA):
 - HttpClient: faz o papel do navegador
-- uri: para onde enviar
 - POST(noBody()): usa POST, sem corpo, porque os dados já estão no endereço
 - discarding(): ignora o conteúdo da resposta
 
+(Simulador.java):
+- newBuilder(): faz uma 'carta' para o servidor. Um pedido.
+- b.uri(): escreve o endereço. Ex: 'localhost:8080/posicoes?id=42&lat=-19.92&lon=-43.94'.
+- b.header(): aprova o pedido por meio da chave secreta.
+- b.POST(): envia os dados.
+- b.build: o pedido esta pronto
+- cliente.send(): sai do simulador 
 
